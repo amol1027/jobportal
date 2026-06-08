@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Job</title>
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6;
+            /* Soft professional background */
+            color: #333;
+        }
+
+        /* Professional Navbar */
+        .navbar-custom {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+            letter-spacing: 0.5px;
+            font-size: 1.4rem;
+        }
+
+        .btn-back {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            border-radius: 50px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-back:hover {
+            background-color: #ffffff;
+            color: #1e3c72;
+            transform: translateX(-3px);
+        }
+
+        /* Page Layout */
+        .page-wrapper {
+            margin-top: 3.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .page-title {
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Form Card Styling */
+        .application-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            /* Soft shadow */
+            padding: 3rem;
+            border-top: 5px solid #0d6efd;
+            /* Brand coloring at top */
+        }
+
+        /* Form Controls */
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Rounded input fields style */
+        .form-control {
+            border-radius: 12px;
+            padding: 0.85rem 1.2rem;
+            border: 1px solid #ced4da;
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background-color: #ffffff;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+            border-color: #86b7fe;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        /* Align padding for file input */
+        input[type="file"].form-control {
+            padding: 0.70rem 1.2rem;
+        }
+
+        input[type="file"]::file-selector-button {
+            border-radius: 8px;
+            padding: 0.4rem 1rem;
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            margin-right: 1.2rem;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background-color: #dde0e3;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            background: linear-gradient(135deg, #0d6efd, #0a58ca);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(13, 110, 253, 0.35);
+            background: linear-gradient(135deg, #0b5ed7, #084298);
+        }
+
+        /* Success Message Area UI */
+        .success-message-area {
+            /* Kept visible for UI demonstration purposes per requirements */
+            background-color: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 576px) {
+            .application-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Professional Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-graduation-cap me-2"></i>Job Portal
+            </a>
+            <div class="d-flex">
+                <a href="view_jobs.html" class="btn btn-back">
+                    <i class="fa-solid fa-arrow-left me-2 d-none d-sm-inline"></i> Back
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container page-wrapper">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8 col-xl-7">
+
+                <h2 class="page-title">Apply for Job</h2>
+
+                <!-- Centered Application Form -->
+                <div class="application-card">
+                    <form action="#" method="POST" enctype="multipart/form-data">
+
+                        <!-- Full Name -->
+                        <div class="mb-4">
+                            <label for="fullName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="Enter your full name"
+                                required>
+                        </div>
+
+                        <!-- Email and Phone (Responsive Grid) -->
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" placeholder="name@example.com"
+                                    required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="+1 (555) 000-0000"
+                                    required>
+                            </div>
+                        </div>
+
+                        <!-- Resume Upload Input -->
+                        <div class="mb-4">
+                            <label for="resumeUpload" class="form-label">Upload Resume (PDF, DOCX)</label>
+                            <input class="form-control" type="file" id="resumeUpload" accept=".pdf,.doc,.docx" required>
+                        </div>
+
+                        <!-- Cover Letter Textarea -->
+                        <div class="mb-4">
+                            <label for="coverLetter" class="form-label">Cover Letter</label>
+                            <textarea class="form-control form-textarea" id="coverLetter"
+                                placeholder="Highlight why you are the best fit for this role..."></textarea>
+                        </div>
+
+                        <!-- Submit Application Button -->
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fa-solid fa-paper-plane me-2"></i> Submit Application
+                        </button>
+
+                    </form>
+
+                    <!-- Success Message Alert UI (Static for demonstration) 
+                    <div class="success-message-area">
+                        <i class="fa-solid fa-circle-check me-2"></i> Application submitted successfully! We will
+                        contact you soon.
+                    </div> -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

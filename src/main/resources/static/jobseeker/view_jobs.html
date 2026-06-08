@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Available Jobs</title>
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* Professional Navbar */
+        .navbar-custom {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+            letter-spacing: 0.5px;
+            font-size: 1.4rem;
+        }
+
+        .btn-back {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            border-radius: 50px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-back:hover {
+            background-color: #ffffff;
+            color: #1e3c72;
+            transform: translateX(-3px);
+        }
+
+        /* Search Section */
+        .search-section {
+            background-color: #ffffff;
+            padding: 2rem 0;
+            border-bottom: 1px solid #eaeaea;
+            margin-bottom: 2.5rem;
+        }
+
+        .search-input {
+            border-radius: 50px;
+            padding: 0.85rem 1.5rem;
+            border: 1px solid #ced4da;
+            background-color: #f4f6f8;
+            box-shadow: none;
+        }
+
+        .search-input:focus {
+            background-color: #ffffff;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+            border-color: #86b7fe;
+        }
+
+        .btn-search {
+            border-radius: 50px;
+            padding: 0.85rem 2.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #0d6efd, #0a58ca);
+            border: none;
+        }
+
+        /* Headings */
+        .page-title {
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 2rem;
+        }
+
+        /* Modern Job Cards */
+        .job-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid transparent;
+        }
+
+        .job-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border-color: rgba(13, 110, 253, 0.2);
+        }
+
+        /* Card Header Elements */
+        .company-logo {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #2b3a4a;
+            margin-bottom: 0.4rem;
+        }
+
+        .company-name {
+            font-weight: 600;
+            color: #0d6efd;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Meta Information (Location, Salary) */
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid #f1f3f5;
+            padding-bottom: 1.2rem;
+        }
+
+        .job-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: #f8f9fa;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        /* Description */
+        .job-desc {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1.8rem;
+            flex-grow: 1;
+        }
+
+        /* Apply Button */
+        .btn-apply {
+            border-radius: 50px;
+            font-weight: 600;
+            padding: 0.7rem 1.5rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        /* Logo Brand Colors (Dummy Data) */
+        .logo-google {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #ea4335;
+        }
+
+        .logo-microsoft {
+            background-color: rgba(13, 110, 253, 0.1);
+            color: #0d6efd;
+        }
+
+        .logo-amazon {
+            background-color: rgba(255, 153, 0, 0.1);
+            color: #ff9900;
+        }
+
+        .logo-apple {
+            background-color: rgba(33, 37, 41, 0.1);
+            color: #212529;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Professional Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-graduation-cap me-2"></i>Job Portal
+            </a>
+            <div class="d-flex">
+                <a href="dashboard.html" class="btn btn-back">
+                    <i class="fa-solid fa-arrow-left me-2"></i>Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Section (UI Only) -->
+    <section class="search-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form action="#" class="d-flex gap-2">
+                        <input type="text" class="form-control search-input"
+                            placeholder="Search by job title, company, or keywords...">
+                        <button type="button" class="btn btn-primary btn-search">
+                            <i class="fa-solid fa-search me-1"></i> Search
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Grid -->
+    <div class="container mb-5 pb-5">
+
+        <h2 class="page-title text-center">Available Jobs</h2>
+
+        <div class="row g-4">
+
+            <!-- Job Card 1 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="job-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="company-logo logo-google">
+                            <i class="fa-brands fa-google"></i>
+                        </div>
+                        <span class="badge bg-danger rounded-pill px-3 py-2 fw-medium">Urgent</span>
+                    </div>
+
+                    <h3 class="job-title">Senior Software Engineer</h3>
+                    <div class="company-name">Google Tech Ltd.</div>
+
+                    <div class="job-meta">
+                        <span><i class="fa-solid fa-location-dot text-danger"></i> San Francisco, CA</span>
+                        <span><i class="fa-solid fa-money-bill-wave text-success"></i> $140k - $180k/yr</span>
+                    </div>
+
+                    <p class="job-desc">
+                        We are looking for an experienced software engineer to lead the core backend infrastructure
+                        team. Proficiency in Python and scalable architecture is required.
+                    </p>
+
+                    <a href="apply_job.html" class="btn btn-primary btn-apply mt-auto">Apply Now</a>
+                </div>
+            </div>
+
+            <!-- Job Card 2 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="job-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="company-logo logo-microsoft">
+                            <i class="fa-brands fa-windows"></i>
+                        </div>
+                        <span class="badge bg-primary rounded-pill px-3 py-2 fw-medium">Full-Time</span>
+                    </div>
+
+                    <h3 class="job-title">Frontend UI Developer</h3>
+                    <div class="company-name">Microsoft Innovations</div>
+
+                    <div class="job-meta">
+                        <span><i class="fa-solid fa-location-dot text-danger"></i> Remote</span>
+                        <span><i class="fa-solid fa-money-bill-wave text-success"></i> $90k - $120k/yr</span>
+                    </div>
+
+                    <p class="job-desc">
+                        Join our dynamic team to build stunning user interfaces. Candidates must have strong experience
+                        using React, Redux, and modern CSS frameworks.
+                    </p>
+
+                    <a href="apply_job.html" class="btn btn-outline-primary btn-apply mt-auto">Apply Now</a>
+                </div>
+            </div>
+
+            <!-- Job Card 3 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="job-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="company-logo logo-amazon">
+                            <i class="fa-brands fa-aws"></i>
+                        </div>
+                        <span class="badge bg-success rounded-pill px-3 py-2 fw-medium">New</span>
+                    </div>
+
+                    <h3 class="job-title">Cloud Solutions Architect</h3>
+                    <div class="company-name">Amazon Web Services</div>
+
+                    <div class="job-meta">
+                        <span><i class="fa-solid fa-location-dot text-danger"></i> Seattle, WA</span>
+                        <span><i class="fa-solid fa-money-bill-wave text-success"></i> $150k - $200k/yr</span>
+                    </div>
+
+                    <p class="job-desc">
+                        Design and deploy scalable, highly available, and fault-tolerant systems on AWS for large
+                        enterprise clients.
+                    </p>
+
+                    <a href="apply_job.html" class="btn btn-outline-primary btn-apply mt-auto">Apply Now</a>
+                </div>
+            </div>
+
+            <!-- Job Card 4 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="job-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="company-logo logo-apple">
+                            <i class="fa-brands fa-apple"></i>
+                        </div>
+                        <span class="badge bg-secondary rounded-pill px-3 py-2 fw-medium">Hybrid</span>
+                    </div>
+
+                    <h3 class="job-title">Product Designer</h3>
+                    <div class="company-name">Apple Studios</div>
+
+                    <div class="job-meta">
+                        <span><i class="fa-solid fa-location-dot text-danger"></i> Cupertino, CA</span>
+                        <span><i class="fa-solid fa-money-bill-wave text-success"></i> $110k - $140k/yr</span>
+                    </div>
+
+                    <p class="job-desc">
+                        Shape the future of consumer tech by designing intuitive and robust user experiences. Mastery of
+                        Figma and Adobe Creative Suite is essential.
+                    </p>
+
+                    <a href="apply_job.html" class="btn btn-outline-primary btn-apply mt-auto">Apply Now</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Provider Dashboard</title>
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6;
+            /* Clean dashboard background */
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Professional Provider Navbar - Using green theme to distinguish from Job Seeker */
+        .navbar-custom {
+            background: linear-gradient(135deg, #198754 0%, #146c43 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+            letter-spacing: 0.5px;
+            font-size: 1.4rem;
+        }
+
+        .btn-logout {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            border-radius: 50px;
+            padding: 0.45rem 1.25rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-logout:hover {
+            background-color: #dc3545;
+            /* Red to signal logout action */
+            border-color: #dc3545;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Header Area */
+        .dashboard-header {
+            padding: 3.5rem 0 2.5rem;
+            text-align: center;
+        }
+
+        .dashboard-title {
+            font-weight: 700;
+            color: #212529;
+            font-size: 2.2rem;
+        }
+
+        /* Feature Card Base Styling */
+        .feature-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 18px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Circular Icon Wrapper for Grid Cards */
+        .icon-wrapper {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .icon-wrapper {
+            transform: scale(1.1);
+        }
+
+        /* Specific Icon Themes */
+        .add-theme {
+            background-color: rgba(13, 110, 253, 0.1);
+            color: #0d6efd;
+        }
+
+        .manage-theme {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+        }
+
+        .applicants-theme {
+            background-color: rgba(111, 66, 193, 0.1);
+            color: #6f42c1;
+        }
+
+        /* Typography inside feature cards */
+        .card-title {
+            font-weight: 700;
+            color: #2b3a4a;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card-desc {
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            flex-grow: 1;
+            /* Drives the buttons consistently to the bottom */
+        }
+
+        /* Card Native Buttons */
+        .btn-card {
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-add {
+            background-color: #0d6efd;
+            border: none;
+            color: white;
+        }
+
+        .btn-add:hover {
+            background-color: #0b5ed7;
+            color: white;
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+        }
+
+        .btn-manage {
+            background-color: #ffc107;
+            border: none;
+            color: #000;
+        }
+
+        .btn-manage:hover {
+            background-color: #ffca2c;
+            color: #000;
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        }
+
+        .btn-applicants {
+            background-color: #6f42c1;
+            border: none;
+            color: white;
+        }
+
+        .btn-applicants:hover {
+            background-color: #59359a;
+            color: white;
+            box-shadow: 0 5px 15px rgba(111, 66, 193, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Professional Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-graduation-cap me-2"></i>Job Portal
+            </a>
+            <div class="d-flex">
+                <a href="provider_login.html" class="btn btn-logout">
+                    <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="container mb-5 pb-5">
+
+        <!-- Welcome Header -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Welcome Job Provider</h1>
+            <p class="text-muted">Post your job openings, manage current listings, and review top candidates.</p>
+        </div>
+
+        <!-- 3-Card Responsive Grid Setup -->
+        <div class="row g-4 justify-content-center">
+
+            <!-- Add Job Card -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="icon-wrapper add-theme">
+                        <i class="fa-solid fa-plus-circle"></i>
+                    </div>
+                    <h3 class="card-title">Add Job</h3>
+                    <p class="card-desc">Create a new job posting to attract skilled candidates to your company.</p>
+                    <a href="add_job.html" class="btn btn-card btn-add mt-auto">Post Job</a>
+                </div>
+            </div>
+
+            <!-- Manage Jobs Card -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="icon-wrapper manage-theme">
+                        <i class="fa-solid fa-tasks"></i>
+                    </div>
+                    <h3 class="card-title">Manage Jobs</h3>
+                    <p class="card-desc">Edit, update, or safely remove your existing job listings effortlessly.</p>
+                    <a href="manage_jobs.html" class="btn btn-card btn-manage mt-auto">Manage</a>
+                </div>
+            </div>
+
+            <!-- View Applicants Card -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="icon-wrapper applicants-theme">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="card-title">View Applicants</h3>
+                    <p class="card-desc">Review submitted resumes and manage your candidate applications effectively.
+                    </p>
+                    <a href="applicants.html" class="btn btn-card btn-applicants mt-auto">View Candidates</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

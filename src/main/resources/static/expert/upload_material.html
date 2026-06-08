@@ -1,0 +1,289 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Study Material</title>
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6;
+            /* Continuing with the standardized dashboard backdrop */
+            color: #333;
+        }
+
+        /* Professional Expert Navbar utilizing the system's Purple thematic styling */
+        .navbar-custom {
+            background: linear-gradient(135deg, #6f42c1 0%, #59359a 100%);
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+            letter-spacing: 0.5px;
+            font-size: 1.4rem;
+        }
+
+        .btn-back {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            border-radius: 50px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-back:hover {
+            background-color: #ffffff;
+            color: #6f42c1;
+            transform: translateX(-3px);
+        }
+
+        /* General Page Wrapper Layout Engine Controls */
+        .page-wrapper {
+            margin-top: 3.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .page-title {
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Distinctive Floating Form Card Setup */
+        .form-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            /* Extended soft drop-shadow */
+            padding: 3.5rem;
+            border-top: 5px solid #6f42c1;
+            /* Consistent Expert Brand Bar Top Integration */
+        }
+
+        /* Standardized Labels */
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Unified Form Field Interface Logic */
+        .form-control,
+        .form-select {
+            border-radius: 12px;
+            padding: 0.85rem 1.2rem;
+            border: 1px solid #ced4da;
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+            color: #2b3a4a;
+        }
+
+        /* Color Active State Overrides mapping to Expert Theme */
+        .form-control:focus,
+        .form-select:focus {
+            background-color: #ffffff;
+            box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.15);
+            border-color: #b58ee1;
+        }
+
+        /* Specific modifications for making generic file uploads look styled and clean */
+        input[type="file"]::file-selector-button {
+            border-radius: 8px;
+            padding: 0.45rem 1.2rem;
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            margin-right: 1rem;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background-color: #dde0e3;
+        }
+
+        /* Dedicated Video Source Link Layout Setup */
+        .video-wrapper {
+            position: relative;
+        }
+
+        /* Position the Youtube Icon over the Input String Frame */
+        .video-wrapper .fa-youtube {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #dc3545;
+            /* YouTube Trademark Red Identity */
+            font-size: 1.3rem;
+            pointer-events: none;
+        }
+
+        /* Padding buffer ensuring text doesn't overlap vector graphics */
+        .video-input {
+            padding-left: 3.2rem !important;
+        }
+
+        /* High Visibility Custom Gradient Upload Action Component Base Style */
+        .btn-submit {
+            background: linear-gradient(135deg, #6f42c1, #59359a);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(111, 66, 193, 0.35);
+            background: linear-gradient(135deg, #59359a, #442875);
+            /* Darkening depth on hover */
+            color: white;
+            /* Maintain white color context */
+        }
+
+        /* Dummy Success Module UI Architecture */
+        .success-message-area {
+            display: block;
+            /* Persistently display specifically to mock UI response format as queried */
+            background-color: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 2.5rem;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Safe constraints modifying spacing metrics automatically on limited screensizes */
+        @media (max-width: 576px) {
+            .form-card {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Professional Subject Expert Themed Top Navigation Framework -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-graduation-cap me-2"></i>Job Portal
+            </a>
+            <div class="d-flex">
+                <a href="dashboard.html" class="btn btn-back">
+                    <i class="fa-solid fa-arrow-left me-2 d-none d-sm-inline"></i> Back
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Flex Row/Column Container Constraints -->
+    <div class="container page-wrapper">
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+
+                <h2 class="page-title">Upload Study Material</h2>
+
+                <!-- Main Elevated Form Control Container Stack -->
+                <div class="form-card">
+                    <form action="#" method="POST" enctype="multipart/form-data">
+
+                        <!-- Core Input 1: Specialized Category Dropdown -->
+                        <div class="mb-4">
+                            <label for="materialSubject" class="form-label">Subject Category</label>
+                            <select class="form-select" id="materialSubject" required>
+                                <option value="" disabled selected>Select a subject...</option>
+                                <option value="Java">Java Programming</option>
+                                <option value="Python">Python</option>
+                                <option value="DBMS">Database Management Systems</option>
+                                <option value="WebDev">Web Development Technologies</option>
+                                <option value="DataStructures">Data Structures & Algorithms</option>
+                            </select>
+                        </div>
+
+                        <!-- Core Input 2: Robust Document Reference System (PDF Enforced locally) -->
+                        <div class="mb-4">
+                            <label for="pdfDocument" class="form-label">Upload Document (PDF)</label>
+                            <input class="form-control" type="file" id="pdfDocument" accept=".pdf">
+                            <div class="form-text mt-2 ms-1 text-muted">
+                                <i class="fa-solid fa-circle-info me-1"></i> Attach lecture notes, guides, or cheat
+                                sheets. Only strictly formatted .pdf files are supported.
+                            </div>
+                        </div>
+
+                        <!-- Core Input 3: Rich Media Streaming Source Configurator -->
+                        <div class="mb-4">
+                            <label for="videoLink" class="form-label">Video Reference Link</label>
+                            <div class="video-wrapper">
+                                <!-- Included prominent standard industry logo embedding -->
+                                <i class="fa-brands fa-youtube"></i>
+                                <input type="url" class="form-control video-input" id="videoLink"
+                                    placeholder="https://www.youtube.com/watch?v=...">
+                            </div>
+                            <div class="form-text mt-2 ms-1 text-muted">
+                                <i class="fa-solid fa-circle-info me-1"></i> Provide an optional supplementary video
+                                tutorial or lecture URL.
+                            </div>
+                        </div>
+
+                        <!-- Process Execution Logic Submittal -->
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fa-solid fa-cloud-arrow-up me-2"></i> Upload Material
+                        </button>
+
+                    </form>
+
+                    <!-- Persistent Display Mock Evaluation Success System Alert 
+                    <div class="success-message-area">
+                        <i class="fa-solid fa-circle-check me-2"></i> Material uploaded successfully into the Job Portal
+                        registry.
+                    </div> -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Integrate Base Dynamic Scripts via Web CDN safely -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

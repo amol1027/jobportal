@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Expert Dashboard</title>
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6;
+            /* Standard dashboard background mapping */
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Expert Portal Theme Navbar - Utilizing the Purple/Indigo palette */
+        .navbar-custom {
+            background: linear-gradient(135deg, #6f42c1 0%, #59359a 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+            letter-spacing: 0.5px;
+            font-size: 1.4rem;
+        }
+
+        .btn-logout {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            border-radius: 50px;
+            padding: 0.45rem 1.25rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-logout:hover {
+            background-color: #dc3545;
+            /* Contextual danger color for logout action */
+            border-color: #dc3545;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Global Introduction Header */
+        .dashboard-header {
+            padding: 3.5rem 0 2.5rem;
+            text-align: center;
+        }
+
+        .dashboard-title {
+            font-weight: 700;
+            color: #212529;
+            font-size: 2.2rem;
+        }
+
+        /* Base Grid Feature Card Container */
+        .feature-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 18px;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            /* Floating soft shadow */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Circular Floating Icon Wrappers */
+        .icon-wrapper {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .icon-wrapper {
+            transform: scale(1.1);
+        }
+
+        /* Assigning Specific Colors To The Action Cards */
+        .questions-theme {
+            background-color: rgba(111, 66, 193, 0.1);
+            color: #6f42c1;
+        }
+
+        .material-theme {
+            background-color: rgba(13, 110, 253, 0.1);
+            color: #0d6efd;
+        }
+
+        /* General Card Typography */
+        .card-title {
+            font-weight: 700;
+            color: #2b3a4a;
+            margin-bottom: 1rem;
+            font-size: 1.35rem;
+        }
+
+        .card-desc {
+            color: #6c757d;
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+            /* Drives the buttons consistently to the bottom */
+        }
+
+        /* Themed Rounded Native Buttons */
+        .btn-card {
+            border-radius: 50px;
+            padding: 0.85rem 2rem;
+            font-weight: 600;
+            width: 100%;
+            max-width: 250px;
+            /* Constraining width tightly for a professional aesthetic */
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-questions {
+            background-color: #6f42c1;
+            border: none;
+            color: white;
+        }
+
+        .btn-questions:hover {
+            background-color: #59359a;
+            color: white;
+            box-shadow: 0 5px 15px rgba(111, 66, 193, 0.3);
+        }
+
+        .btn-material {
+            background-color: #0d6efd;
+            border: none;
+            color: white;
+        }
+
+        .btn-material:hover {
+            background-color: #0b5ed7;
+            color: white;
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Professional Expert Top Navbar Framework -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-graduation-cap me-2"></i>Job Portal
+            </a>
+            <div class="d-flex">
+                <a href="expert_login.html" class="btn btn-logout">
+                    <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container mb-5 pb-5">
+
+        <!-- Welcome Header Title Block -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Welcome Subject Expert</h1>
+            <p class="text-muted">Manage mock tests and publish educational materials to prepare candidates effectively.
+            </p>
+        </div>
+
+        <!-- Cards Layout Grid - Leveraging col-lg-5 to make the 2 cards prominent and spacious -->
+        <div class="row g-4 justify-content-center">
+
+            <!-- Add Questions Interactive Card -->
+            <div class="col-12 col-md-6 col-lg-5">
+                <div class="feature-card">
+                    <!-- Configured purple color theme utilizing FontAwesome's question-circle equivalent -->
+                    <div class="icon-wrapper questions-theme">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <h3 class="card-title">Add Questions</h3>
+                    <p class="card-desc">Create and manage multiple-choice questions for candidate mock interview tests.
+                    </p>
+                    <a href="add_questions.html" class="btn btn-card btn-questions mt-auto">Manage Questions</a>
+                </div>
+            </div>
+
+            <!-- Upload Study Material Interactive Card -->
+            <div class="col-12 col-md-6 col-lg-5">
+                <div class="feature-card">
+                    <!-- Configured secondary blue theme utilizing FontAwesome's upload/cloud icon -->
+                    <div class="icon-wrapper material-theme">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3 class="card-title">Upload Study Material</h3>
+                    <p class="card-desc">Share documents, guides, and resources to help candidates prepare for their
+                        incoming interviews.</p>
+                    <a href="upload_material.html" class="btn btn-card btn-material mt-auto">Upload Resources</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap Execution Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

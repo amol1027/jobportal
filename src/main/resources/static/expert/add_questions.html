@@ -1,0 +1,316 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Interview Questions</title>
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6;
+            /* Form dashboard background */
+            color: #333;
+        }
+
+        /* Professional Expert Navbar utilizing the Purple thematic styling */
+        .navbar-custom {
+            background: linear-gradient(135deg, #6f42c1 0%, #59359a 100%);
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+            letter-spacing: 0.5px;
+            font-size: 1.4rem;
+        }
+
+        .btn-back {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            border-radius: 50px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-back:hover {
+            background-color: #ffffff;
+            color: #6f42c1;
+            /* Match purple context theme on hover */
+            transform: translateX(-3px);
+        }
+
+        /* General Page Wrapper Layout Container */
+        .page-wrapper {
+            margin-top: 3.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .page-title {
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Main Floating Form Card Setup */
+        .form-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            /* Deep soft shadow */
+            padding: 3.5rem;
+            border-top: 5px solid #6f42c1;
+            /* Expert Purple Branding Strip */
+        }
+
+        /* Standardized Form Labels */
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Unifying Form Element Modernization */
+        .form-control,
+        .form-select {
+            border-radius: 12px;
+            padding: 0.85rem 1.2rem;
+            border: 1px solid #ced4da;
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+            color: #2b3a4a;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background-color: #ffffff;
+            box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.15);
+            /* Purple focus glow */
+            border-color: #b58ee1;
+        }
+
+        /* Enforce vertical resize only for cleanly structured textareas */
+        .form-textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* Encapsulating options input nicely inside a dedicated layout box */
+        .options-wrapper {
+            background-color: #fdfdfd;
+            border: 1px solid #e9ecef;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Fixing input-group visual defects on rounded elements */
+        .input-group>.form-control {
+            border-top-right-radius: 12px !important;
+            border-bottom-right-radius: 12px !important;
+        }
+
+        .input-group>.input-group-text {
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+            border: 1px solid #ced4da;
+        }
+
+        /* Main Custom Submit Button Format */
+        .btn-submit {
+            background: linear-gradient(135deg, #6f42c1, #59359a);
+            /* Match brand style */
+            border: none;
+            border-radius: 50px;
+            padding: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(111, 66, 193, 0.35);
+            /* Shadow interaction */
+            background: linear-gradient(135deg, #59359a, #442875);
+            color: white;
+            /* Maintain white color font override */
+        }
+
+        /* UI-only Success Message Display Configuration */
+        .success-message-area {
+            display: block;
+            /* Dummy static visibility format */
+            background-color: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 2.5rem;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Shrinking internal padding cleanly on mobile contexts */
+        @media (max-width: 576px) {
+            .form-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .options-wrapper {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Professional Subject Expert Themed Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-graduation-cap me-2"></i>Job Portal
+            </a>
+            <div class="d-flex">
+                <a href="dashboard.html" class="btn btn-back">
+                    <i class="fa-solid fa-arrow-left me-2 d-none d-sm-inline"></i> Back
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Delivery Mechanism Layout -->
+    <div class="container page-wrapper">
+        <div class="row justify-content-center">
+
+            <!-- Utilizing col-lg-9 ensuring form width is not overly stretched -->
+            <div class="col-12 col-lg-9 col-xl-8">
+
+                <h2 class="page-title">Add Interview Questions</h2>
+
+                <!-- Main Elevated Form Container -->
+                <div class="form-card">
+                    <form action="#" method="POST">
+
+                        <!-- Row 1: Dropdown Subject Specification List -->
+                        <div class="mb-4">
+                            <label for="subjectSelect" class="form-label">Subject</label>
+                            <select class="form-select" id="subjectSelect" required>
+                                <option value="" disabled selected>Choose a test subject...</option>
+                                <option value="Java">Java Programming</option>
+                                <option value="Python">Python</option>
+                                <option value="DBMS">Database Management Systems</option>
+                                <option value="WebDev">Web Development</option>
+                                <option value="DataStructures">Data Structures & Algorithms</option>
+                                <option value="SystemDesign">System Design</option>
+                            </select>
+                        </div>
+
+                        <!-- Row 2: Comprehensive Text Area -->
+                        <div class="mb-4">
+                            <label for="questionBody" class="form-label">Question</label>
+                            <textarea class="form-control form-textarea" id="questionBody"
+                                placeholder="Enter the complete interview question here..." required></textarea>
+                        </div>
+
+                        <!-- Row 3: Standard Multiple Choice Encapsulation Options System Using Native Bootstrap Inputs-->
+                        <div class="options-wrapper">
+                            <label class="form-label mb-3 border-bottom pb-2 d-block text-muted">Multiple Choice
+                                Options</label>
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light text-muted fw-bold">A</span>
+                                        <input type="text" class="form-control" placeholder="Option A" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light text-muted fw-bold">B</span>
+                                        <input type="text" class="form-control" placeholder="Option B" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light text-muted fw-bold">C</span>
+                                        <input type="text" class="form-control" placeholder="Option C" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light text-muted fw-bold">D</span>
+                                        <input type="text" class="form-control" placeholder="Option D" required>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Identify Evaluator Dropdown logic component -->
+                        <div class="mb-4">
+                            <label for="correctAnswer" class="form-label">Correct Answer</label>
+                            <select class="form-select" id="correctAnswer" required>
+                                <option value="" disabled selected>Select the correct right-answer mapping</option>
+                                <option value="A">Option A</option>
+                                <option value="B">Option B</option>
+                                <option value="C">Option C</option>
+                                <option value="D">Option D</option>
+                            </select>
+                        </div>
+
+                        <!-- Final Execution Component Button -->
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fa-solid fa-plus-circle me-2"></i> Submit Question
+                        </button>
+
+                    </form>
+
+                    <!-- User Feedback Demonstration Setup 
+                    <div class="success-message-area">
+                        <i class="fa-solid fa-circle-check me-2"></i> Question added successfully to the database.
+                    </div> -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Bootstrap Libraries Locally by invoking CDN logic effectively over network -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

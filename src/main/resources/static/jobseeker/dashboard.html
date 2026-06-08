@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Dashboard</title>
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6;
+            /* Clean dashboard gray background */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Modern Navbar Styling */
+        .navbar-custom {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+            letter-spacing: 0.5px;
+            font-size: 1.4rem;
+        }
+
+        .btn-logout {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            border-radius: 50px;
+            padding: 0.4rem 1.2rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: #dc3545;
+            /* Red on hover to indicate logout */
+            border-color: #dc3545;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Header Area */
+        .dashboard-header {
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        .dashboard-title {
+            font-weight: 700;
+            color: #212529;
+            font-size: 2.2rem;
+        }
+
+        /* Feature Card Base Styling */
+        .feature-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 15px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Circular Icon Wrapper */
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .icon-wrapper {
+            transform: scale(1.1);
+        }
+
+        /* Branding Colors for Specific Cards */
+        .jobs-theme {
+            background-color: rgba(13, 110, 253, 0.1);
+            color: #0d6efd;
+        }
+
+        .apply-theme {
+            background-color: rgba(25, 135, 84, 0.1);
+            color: #198754;
+        }
+
+        .resume-theme {
+            background-color: rgba(111, 66, 193, 0.1);
+            color: #6f42c1;
+        }
+
+        .mock-theme {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+        }
+
+        .resource-theme {
+            background-color: rgba(111, 66, 193, 0.1);
+            color: #6f42c1;
+        }
+
+        .applied-theme {
+            background-color: rgba(32, 201, 151, 0.1);
+            color: #20c997;
+        }
+
+        /* Typography inside feature cards */
+        .card-title {
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .card-desc {
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            flex-grow: 1;
+            /* Pushes the button downwards perfectly */
+        }
+
+        /* Card Native Buttons */
+        .btn-card {
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-jobs {
+            background-color: #0d6efd;
+            border: none;
+            color: white;
+        }
+
+        .btn-jobs:hover {
+            background-color: #0b5ed7;
+            color: white;
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+        }
+
+        .btn-apply {
+            background-color: #198754;
+            border: none;
+            color: white;
+        }
+
+        .btn-apply:hover {
+            background-color: #157347;
+            color: white;
+            box-shadow: 0 5px 15px rgba(25, 135, 84, 0.3);
+        }
+
+        .btn-resume {
+            background-color: #6f42c1;
+            border: none;
+            color: white;
+        }
+
+        .btn-resume:hover {
+            background-color: #59359a;
+            color: white;
+            box-shadow: 0 5px 15px rgba(111, 66, 193, 0.3);
+        }
+
+        .btn-mock {
+            background-color: #ffc107;
+            border: none;
+            color: #000;
+        }
+
+        .btn-mock:hover {
+            background-color: #ffca2c;
+            color: #000;
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        }
+
+        .btn-resource {
+            background-color: #6f42c1;
+            border: none;
+            color: white;
+        }
+
+        .btn-resource:hover {
+            background-color: #59359a;
+            color: white;
+            box-shadow: 0 5px 15px rgba(111, 66, 193, 0.3);
+        }
+
+        .btn-applied {
+            background-color: #20c997;
+            border: none;
+            color: #063b2f;
+        }
+
+        .btn-applied:hover {
+            background-color: #12b886;
+            color: #063b2f;
+            box-shadow: 0 5px 15px rgba(32, 201, 151, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Professional Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-graduation-cap me-2"></i>Job Portal
+            </a>
+            <div class="d-flex">
+                <a href="jobseeker_login.html" class="btn btn-logout">
+                    <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="container mb-5 pb-5">
+
+        <!-- Welcome Header -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Welcome Job Seeker</h1>
+            <p class="text-muted">Manage your job search, applications, resumes, and interviews in one place.</p>
+        </div>
+
+        <!-- 4-Card Responsive Grid -->
+        <div class="row g-4 justify-content-center">
+
+            <!-- View Jobs Card -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="icon-wrapper jobs-theme">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <h3 class="card-title">View Jobs</h3>
+                    <p class="card-desc">Browse through the latest job openings that match your profile.</p>
+                    <a href="view_jobs.html" class="btn btn-card btn-jobs mt-auto">View Jobs</a>
+                </div>
+            </div>
+
+            <!-- Apply for Job Card -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="icon-wrapper apply-theme">
+                        <i class="fa-solid fa-file-alt"></i>
+                    </div>
+                    <h3 class="card-title">Apply for Job</h3>
+                    <p class="card-desc">Submit your applications to companies directly from the portal.</p>
+                    <a href="apply_job.html" class="btn btn-card btn-apply mt-auto">Apply Now</a>
+                </div>
+            </div>
+
+            <!-- Applied Jobs Card -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="icon-wrapper applied-theme">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h3 class="card-title">Applied Jobs</h3>
+                    <p class="card-desc">Track submitted applications and their current review status.</p>
+                    <a href="applied_jobs.html" class="btn btn-card btn-applied mt-auto">View Applied</a>
+                </div>
+            </div>
+
+            <!-- Upload Resume Card -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="icon-wrapper resume-theme">
+                        <i class="fa-solid fa-upload"></i>
+                    </div>
+                    <h3 class="card-title">Upload Resume</h3>
+                    <p class="card-desc">Keep your resume updated so recruiters can easily find you.</p>
+                    <a href="upload_resume.html" class="btn btn-card btn-resume mt-auto">Upload</a>
+                </div>
+            </div>
+
+            <!-- Mock Test Card -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="icon-wrapper mock-theme">
+                        <i class="fa-solid fa-question-circle"></i>
+                    </div>
+                    <h3 class="card-title">Mock Test</h3>
+                    <p class="card-desc">Practice mock tests to prepare for interviews with subject experts.</p>
+                    <a href="mock_test.html" class="btn btn-card btn-mock mt-auto">Take Test</a>
+                </div>
+            </div>
+
+            <!-- Interview Resources Card -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="icon-wrapper resource-theme">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <h3 class="card-title">Resources</h3>
+                    <p class="card-desc">Watch interview videos and read expert-curated preparation PDFs.</p>
+                    <a href="interview_resources.html" class="btn btn-card btn-resource mt-auto">Open Resources</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
